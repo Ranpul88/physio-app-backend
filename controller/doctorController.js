@@ -2,6 +2,9 @@ import Doctor from "../model/doctor.js"
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { isAdmin } from "./adminController.js";
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 export function createDoctor(req, res){
 
@@ -56,7 +59,7 @@ export function doctorLogin(req, res){
                             isEmailVerified: user.isEmailVerified
                         }
 
-                        const token = jwt.sign(payload, "secretKey88$2025", {expiresIn: "150h"})
+                        const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: "150h"})
 
                         res.json({
                             message: "Login successful",

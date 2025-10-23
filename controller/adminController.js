@@ -1,6 +1,9 @@
 import Admin from "../model/Admin.js"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 export function createAdmin(req, res){
     try {
@@ -59,7 +62,7 @@ export function adminLogin(req, res){
                             isEmailVerified: user.isEmailVerified
                         }
 
-                        const token = jwt.sign(payload, "secretKey88$2025", {expiresIn: "150h"})
+                        const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: "150h"})
 
                         res.json({
                             message: "Login successful",

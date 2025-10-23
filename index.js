@@ -6,8 +6,11 @@ import doctorRoutor from './router/doctorRoutor.js';
 import physioTherapistRouter from './router/physioTherapistRouter.js';
 import adminRouter from './router/adminRouter.js';
 import massageTherapistRouter from './router/massageTherapistRouter.js';
+import dotenv from 'dotenv';
 
-const uri = "mongodb://localhost:27017/physio";
+dotenv.config();
+
+const uri = process.env.MONGO_URI
 
 mongoose.connect(uri)
     .then(() => {
@@ -23,7 +26,7 @@ app.use((req, res, next)=>{
     if(authorizationHeader != null){
         const token = authorizationHeader.replace("Bearer ", "")
         try {
-            jwt.verify(token, "secretKey88$2025", (Error, content)=>{
+            jwt.verify(token, process.env.JWT_SECRET, (Error, content)=>{
                 if(content!= null){
                     req.user = content
                     next()
@@ -43,11 +46,11 @@ app.use((req, res, next)=>{
     }
 })
 
-app.use('/admins', adminRouter)
-app.use('/doctors', doctorRoutor)
-app.use('/physiotherapists', physioTherapistRouter)
-app.use('/patients', patientRouter)
-app.use('/massagetherapists', massageTherapistRouter)
+app.use('/api/admins', adminRouter)
+app.use('/api/doctors', doctorRoutor)
+app.use('/api/physiotherapists', physioTherapistRouter)
+app.use('/api/patients', patientRouter)
+app.use('/api/massagetherapists', massageTherapistRouter)
 
 app.listen(5000, ()=>{
     console.log("Server is running")
