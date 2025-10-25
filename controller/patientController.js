@@ -9,93 +9,93 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-export function createPatient(req, res){
-    try {
-        const data = req.body
+// export function createPatient(req, res){
+//     try {
+//         const data = req.body
 
-        const hashedPassword = bcrypt.hashSync(data.password, 10)
+//         const hashedPassword = bcrypt.hashSync(data.password, 10)
 
-        const patient = new Patient({
-            email: data.email,
-            password: hashedPassword,
-            patientID: data.patientID,
-            firstName: data.firstName,
-            lastName: data.lastName,
-            role: data.role
-        })
+//         const patient = new Patient({
+//             email: data.email,
+//             password: hashedPassword,
+//             patientID: data.patientID,
+//             firstName: data.firstName,
+//             lastName: data.lastName,
+//             role: data.role
+//         })
 
-        patient.save()
-            .then(()=>{
-                res.json({
-                    message: "User created successfully"
-                })
-            })
-            .catch((error)=>{
-                res.status(500).json({
-                    message: "Error creating user",
-                    error: error.message
-                })
-            })    
-    }catch(error){
-        res.status(500).json({
-            message: "Error creating user",
-            error: error.message
-        })
-    }
+//         patient.save()
+//             .then(()=>{
+//                 res.json({
+//                     message: "User created successfully"
+//                 })
+//             })
+//             .catch((error)=>{
+//                 res.status(500).json({
+//                     message: "Error creating user",
+//                     error: error.message
+//                 })
+//             })    
+//     }catch(error){
+//         res.status(500).json({
+//             message: "Error creating user",
+//             error: error.message
+//         })
+//     }
         
-}
+// }
 
-export function patientLogin(req, res){
-    try {
-        const { email, password } = req.body
+// export function patientLogin(req, res){
+//     try {
+//         const { email, password } = req.body
 
-        Patient.find({ email: email })
-            .then((users)=>{
-                if(users[0] == null){
-                    res.status(404).json({
-                        message: "User not found"
-                    })
-                }else{
-                    const user = users[0]
-                    const isPasswordValid = bcrypt.compareSync(password, user.password)
+//         Patient.find({ email: email })
+//             .then((users)=>{
+//                 if(users[0] == null){
+//                     res.status(404).json({
+//                         message: "User not found"
+//                     })
+//                 }else{
+//                     const user = users[0]
+//                     const isPasswordValid = bcrypt.compareSync(password, user.password)
 
-                    if(isPasswordValid){
-                        const payload = {
-                            email: user.email,
-                            role: user.role,
-                            patientId: user.patientID,
-                            firstName: user.firstName,
-                            lastName: user.lastName,
-                            isEmailVerified: user.isEmailVerified
-                        }
+//                     if(isPasswordValid){
+//                         const payload = {
+//                             email: user.email,
+//                             role: user.role,
+//                             patientId: user.patientID,
+//                             firstName: user.firstName,
+//                             lastName: user.lastName,
+//                             isEmailVerified: user.isEmailVerified
+//                         }
 
-                        const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: "150h"})
+//                         const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: "150h"})
 
-                        res.json({
-                            message: "Login successful",
-                            token: token
-                        })
-                    }else{
-                        res.status(401).json({
-                            message: "Invalid password"
-                        })
-                    }
-                }
-            })
-            .catch((error)=>{
-                res.status(500).json({
-                    message: "Error logging in",
-                    error: error.message
-                })
-            })    
-    }catch(error){
-        res.status(500).json({
-            message: "Error logging in",
-            error: error.message
-        })
-    }
+//                         res.json({
+//                             message: "Login successful",
+//                             token: token
+//                         })
+//                     }else{
+//                         res.status(401).json({
+//                             message: "Invalid password"
+//                         })
+//                     }
+//                 }
+//             })
+//             .catch((error)=>{
+//                 res.status(500).json({
+//                     message: "Error logging in",
+//                     error: error.message
+//                 })
+//             })    
+//     }catch(error){
+//         res.status(500).json({
+//             message: "Error logging in",
+//             error: error.message
+//         })
+//     }
     
-}
+// }
 export function getAllPatients(req, res){
     try {
         if(!isAdmin(req) && !isDoctor(req)){

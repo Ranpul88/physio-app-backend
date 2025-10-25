@@ -25,7 +25,7 @@ const patientSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        default: "patient"
+        required: true
     },
     injurys : {
         type: [String],

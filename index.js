@@ -7,6 +7,8 @@ import physioTherapistRouter from './router/physioTherapistRouter.js';
 import adminRouter from './router/adminRouter.js';
 import massageTherapistRouter from './router/massageTherapistRouter.js';
 import dotenv from 'dotenv';
+import cors from 'cors';
+import userRouter from './router/userRouter.js';
 
 dotenv.config();
 
@@ -19,6 +21,7 @@ mongoose.connect(uri)
 
 const app = express()
 
+app.use(cors())
 app.use(express.json())
 app.use((req, res, next)=>{
     const authorizationHeader = req.header("Authorization")
@@ -46,6 +49,7 @@ app.use((req, res, next)=>{
     }
 })
 
+app.use('/api/users', userRouter)
 app.use('/api/admins', adminRouter)
 app.use('/api/doctors', doctorRoutor)
 app.use('/api/physiotherapists', physioTherapistRouter)
